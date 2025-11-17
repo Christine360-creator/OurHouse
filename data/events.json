@@ -1,0 +1,16 @@
+[
+  {
+    "date": "2025-11-17",
+    "title": "Sample: Grocery pickup",
+    "time": "15:00"
+  },
+  {
+    "date": "2025-11-20",
+    "title": "Sample: Doctor appt",
+    "time": "09:30"
+  },
+  {
+    "date": "2025-12-01",
+    "title": "Sample: Rent due"
+  }
+]

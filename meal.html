@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Hub — Meal Plan</title><link rel="stylesheet" href="assets/css/styles.css"></head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">Meal Plan</div>
+    <div><button data-theme-switch data-theme="blue-green">Default</button> <button data-theme-switch data-theme="halloween">Halloween</button> <button data-theme-switch data-theme="christmas">Christmas</button></div>
+  </div>
+  <div style="padding:12px">
+    <div id="mealContainer"></div>
+  </div>
+  <div style="padding:8px;text-align:center;font-size:12px;opacity:0.7">Tip: update data/mealplan.json or publish a Google Sheet to CSV and replace mealplan.json link in config.json</div>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+(async function(){ await loadConfig(); renderMealPlan('#mealContainer'); })();
+</script>
+</body>
+</html>

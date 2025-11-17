@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Family Hub — Photos</title><link rel="stylesheet" href="assets/css/styles.css"></head><body>
+<div class="app">
+  <div class="header">
+    <div class="brand">Photos</div>
+    <div><a href="index.html">Calendar</a> • <a href="meal.html">Meal</a></div>
+  </div>
+  <div class="container" style="padding:8px">
+    <div style="width:100%;height:calc(100vh - 120px);background:var(--card);border-radius:14px;box-shadow:var(--shadow);position:relative;overflow:hidden">
+      <div style="position:absolute;top:12px;right:12px;width:300px;background:rgba(255,255,255,0.9);border-radius:10px;padding:10px;box-shadow:var(--shadow)">
+        <div id="miniCalendar"></div>
+      </div>
+      <div class="photo" id="bigPhoto" style="height:100%"></div>
+    </div>
+  </div>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+(async function(){ await loadConfig(); startCarousel('#bigPhoto',8); renderCalendar('#miniCalendar'); })();
+</script>
+</body></html>

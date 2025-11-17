@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Family Hub — Calendar</title>
+<link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+<div class="app">
+  <div class="header">
+    <div class="brand">Family Hub</div>
+    <div class="clock" id="clock">--:--</div>
+  </div>
+  <div class="container">
+    <div class="left">
+      <div class="photo" id="carousel"></div>
+    </div>
+    <div class="right">
+      <div class="calendar" id="calendar"></div>
+      <div id="weatherWidget"></div>
+    </div>
+  </div>
+  <div style="padding:8px;text-align:center;font-size:12px;opacity:0.7">Pages rotate every <span id="rotSeconds">180</span>s • Auto-refresh hourly</div>
+</div>
+<script src="assets/js/app.js"></script>
+<script>
+async function startPage(){ await loadConfig(); document.getElementById('rotSeconds').textContent = config.rotationSeconds || 180;
+  startCarousel('#carousel',8); renderCalendar('#calendar'); renderWeather('#weatherWidget');
+  // clock
+  setInterval(()=>{ const d=new Date(); document.getElementById('clock').textContent = d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); },1000);
+}
+startPage();
+</script>
+</body>
+</html>
