@@ -1,0 +1,22 @@
+{
+  "rotationSeconds": 180,
+  "autoRefreshMinutes": 60,
+  "photosFolder": "photos",
+  "calendarFile": "data/events.json",
+  "mealPlanFile": "data/mealplan.json",
+  "weather": {
+    "latitude": 51.0447,
+    "longitude": -114.0719,
+    "timezone": "auto",
+    "days": 3
+  },
+  "themes": {
+    "default": "blue-green",
+    "available": [
+      "blue-green",
+      "halloween",
+      "christmas"
+    ]
+  },
+  "appleCalendarNote": "To use Apple Calendar, export or publish an ICS and convert to the events.json format explained in README."
+}

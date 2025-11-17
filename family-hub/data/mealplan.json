@@ -1,0 +1,28 @@
+{
+  "weeks": [
+    {
+      "name": "Week 1",
+      "days": [
+        "Pasta Night",
+        "Taco Night",
+        "Soup & Sandwich",
+        "Stir Fry",
+        "Pizza",
+        "Leftovers",
+        "Breakfast for Dinner"
+      ]
+    },
+    {
+      "name": "Week 2",
+      "days": [
+        "Crockpot Chili",
+        "Salmon & Veg",
+        "Burgers",
+        "Curry",
+        "Takeout Night",
+        "Meal Prep Night",
+        "Pancakes"
+      ]
+    }
+  ]
+}
