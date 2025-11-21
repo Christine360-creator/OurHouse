@@ -1,10 +1,25 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Family Hub — Calendar</title>
-<link rel="stylesheet" href="assets/css/styles.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Family Hub Dashboard</title>
+<style>
+  body { margin:0; font-family: sans-serif; background:#f0f0f0; color:#333; }
+  .app { display:flex; flex-direction:column; height:100vh; }
+  .header { background:#0077cc; color:white; display:flex; justify-content:space-between; align-items:center; padding:10px 20px; }
+  .brand { font-size:1.5em; font-weight:bold; }
+  .clock { font-size:1.5em; }
+  .container { flex:1; display:flex; overflow:hidden; }
+  .left { flex:1; background:#eee; display:flex; align-items:center; justify-content:center; position:relative; }
+  .photo img { width:100%; height:auto; max-height:100%; display:none; position:absolute; top:0; left:0; object-fit:cover; }
+  .right { flex:1; display:flex; flex-direction:column; padding:20px; overflow-y:auto; background:white; }
+  .calendar, .weather { margin-bottom:20px; background:#fafafa; padding:15px; border-radius:8px; box-shadow:0 2px 5px rgba(0,0,0,0.1); }
+  .calendar table { width:100%; border-collapse:collapse; }
+  .calendar th, .calendar td { border:1px solid #ccc; padding:8px; text-align:center; }
+  .weather { font-size:1.2em; }
+  @media(max-width:800px){ .container { flex-direction:column; } .left,.right { flex:unset; height:50vh; } }
+</style>
 </head>
 <body>
 <div class="app">
@@ -14,23 +29,73 @@
   </div>
   <div class="container">
     <div class="left">
-      <div class="photo" id="carousel"></div>
+      <div class="photo" id="carousel">
+        <img src="https://picsum.photos/600/400?random=1">
+        <img src="https://picsum.photos/600/400?random=2">
+        <img src="https://picsum.photos/600/400?random=3">
+      </div>
     </div>
     <div class="right">
       <div class="calendar" id="calendar"></div>
-      <div id="weatherWidget"></div>
+      <div class="weather" id="weatherWidget"></div>
     </div>
   </div>
-  <div style="padding:8px;text-align:center;font-size:12px;opacity:0.7">Pages rotate every <span id="rotSeconds">180</span>s • Auto-refresh hourly</div>
+  <div style="padding:8px;text-align:center;font-size:12px;opacity:0.7">Pages rotate every <span id="rotSeconds">8</span>s • Auto-refresh hourly</div>
 </div>
-<script src="assets/js/app.js"></script>
+
 <script>
-async function startPage(){ await loadConfig(); document.getElementById('rotSeconds').textContent = config.rotationSeconds || 180;
-  startCarousel('#carousel',8); renderCalendar('#calendar'); renderWeather('#weatherWidget');
-  // clock
-  setInterval(()=>{ const d=new Date(); document.getElementById('clock').textContent = d.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'}); },1000);
+// --- Clock ---
+function updateClock() {
+  const now = new Date();
+  document.getElementById('clock').textContent = now.toLocaleTimeString([], {hour:'2-digit', minute:'2-digit'});
 }
-startPage();
+setInterval(updateClock,1000);
+updateClock();
+
+// --- Photo Carousel ---
+const carouselImages = document.querySelectorAll('#carousel img');
+let current = 0;
+function startCarousel() {
+  carouselImages.forEach(img => img.style.display='none');
+  carouselImages[current].style.display='block';
+  current = (current+1) % carouselImages.length;
+}
+setInterval(startCarousel,8000); // 8 seconds per photo
+startCarousel();
+
+// --- Static Calendar Example ---
+function renderCalendar() {
+  const calendar = document.getElementById('calendar');
+  const days = ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+  const now = new Date();
+  let html = `<h3>${now.toLocaleString('default',{month:'long'})} ${now.getFullYear()}</h3>`;
+  html += '<table><tr>';
+  days.forEach(d=> html+= `<th>${d}</th>`);
+  html += '</tr><tr>';
+  const firstDay = new Date(now.getFullYear(), now.getMonth(), 1).getDay();
+  for(let i=0;i<firstDay;i++) html += '<td></td>';
+  const daysInMonth = new Date(now.getFullYear(), now.getMonth()+1,0).getDate();
+  for(let d=1;d<=daysInMonth;d++){
+    if((firstDay+d-1)%7===0 && d!==1) html += '</tr><tr>';
+    html += `<td>${d}</td>`;
+  }
+  html += '</tr></table>';
+  calendar.innerHTML = html;
+}
+renderCalendar();
+
+// --- Weather Mock Widget ---
+function renderWeather() {
+  const weather = document.getElementById('weatherWidget');
+  const temp = 22; // degrees Celsius
+  const condition = "Sunny";
+  const icon = "☀️";
+  weather.innerHTML = `<div>${icon} ${condition}, ${temp}°C</div>`;
+}
+renderWeather();
+
+// --- Optional: Auto-refresh hourly ---
+setInterval(()=>{ location.reload(); },3600000);
 </script>
 </body>
 </html>
